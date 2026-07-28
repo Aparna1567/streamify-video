@@ -22,9 +22,11 @@ export async function signup(req,res){
       return res.status(400).json({ message: "Email already exists, please use a diffrent one" });
     }
 
-    const idx = Math.floor(Math.random() * 100) + 1; // generate a num between 1-100
-    const randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
+    // const idx = Math.floor(Math.random() * 100) + 1; // generate a num between 1-100
+    // const randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
+const randomSeed = Math.random().toString(36).substring(2, 10);
 
+const randomAvatar = `https://api.dicebear.com/9.x/adventurer/svg?seed=${randomSeed}`;
     const newUser = await User.create({
       email,
       fullName,
